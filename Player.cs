@@ -16,8 +16,6 @@ public partial class Player : Area2D
 	{
 		ScreenSize = GetViewportRect().Size;
 		Hide();
-		GD.Print("Player ready. Monitoring: " + Monitoring);
-		GD.Print("Connection: " + GetSignalConnectionList("body_entered").Count);
 	}
 
 	// Called every frame. 'delta' is the elapsed time since the previous frame.
@@ -67,7 +65,6 @@ public partial class Player : Area2D
 		{
 			animatedSprite2D.Animation = "walk";
 			animatedSprite2D.FlipV = false;
-			// See the note below about the following boolean assignment.
 			animatedSprite2D.FlipH = velocity.X < 0;
 		}
 		else if (velocity.Y != 0)
@@ -90,15 +87,5 @@ public partial class Player : Area2D
 		Position = position;
 		Show();
 		GetNode<CollisionShape2D>("CollisionShape2D").Disabled = false;
-		GD.Print("Start called: " + GetNode<CollisionShape2D>("CollisionShape2D").Disabled);
 	}
-	
-	public override void _PhysicsProcess(double delta)
-	{
-		var bodies = GetOverlappingBodies();
-		if (bodies.Count > 0)
-		{
-			GD.Print("Overlapping with: " + bodies[0].Name);
-		}
-	} 
 }

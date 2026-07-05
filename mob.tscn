@@ -60,10 +60,10 @@ sprite_frames = SubResource("SpriteFrames_q0tf4")
 animation = &"swim"
 frame_progress = 0.6642253
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="AnimatedSprite2D" unique_id=1155949361]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1155949361]
 rotation = 1.5707964
 shape = SubResource("CapsuleShape2D_jfba5")
 
-[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="AnimatedSprite2D/CollisionShape2D" unique_id=1735318023]
+[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="." unique_id=1735318023]
 
-[connection signal="screen_exited" from="AnimatedSprite2D/CollisionShape2D/VisibleOnScreenNotifier2D" to="." method="_on_visible_on_screen_notifier_2d_screen_exited"]
+[connection signal="screen_exited" from="VisibleOnScreenNotifier2D" to="." method="OnVisibleOnScreenNotifier2DScreenExited"]
