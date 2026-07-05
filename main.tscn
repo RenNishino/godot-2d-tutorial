@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://em612b065c33" path="res://Main.cs" id="1_0xm2m"]
 [ext_resource type="PackedScene" uid="uid://cyui62xoqckwk" path="res://mob.tscn" id="2_1bvp3"]
 [ext_resource type="PackedScene" uid="uid://chfwlodu7w73m" path="res://player.tscn" id="2_h2yge"]
+[ext_resource type="PackedScene" uid="uid://dst2p0frphhyl" path="res://hud.tscn" id="4_1bvp3"]
 
 [sub_resource type="Curve2D" id="Curve2D_1bvp3"]
 _data = {
@@ -33,7 +34,10 @@ curve = SubResource("Curve2D_1bvp3")
 
 [node name="Player" parent="." unique_id=806738719 instance=ExtResource("2_h2yge")]
 
+[node name="HUD" parent="." unique_id=1250331505 instance=ExtResource("4_1bvp3")]
+
 [connection signal="timeout" from="MobTimer" to="." method="OnMobTimerTimeout"]
 [connection signal="timeout" from="ScoreTimer" to="." method="OnScoreTimerTimeout"]
 [connection signal="timeout" from="StartTimer" to="." method="OnStartTimerTimeout"]
 [connection signal="Hit" from="Player" to="." method="GameOver"]
+[connection signal="StartGame" from="HUD" to="." method="NewGame"]
